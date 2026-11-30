@@ -17,7 +17,7 @@ const APPS = [
     url: '/planwise/',
     icon: '/planwise/icons/icon.svg',
     color: '#4f46e5',
-    desc: 'Lập kế hoạch theo ngày, lịch tháng, quản lý công việc và chi tiêu cá nhân. Chia tiền nhóm tự động: ai nợ ai, trả thế nào cho nhanh.',
+    desc: 'Lập kế hoạch theo ngày với trạng thái và thời gian bắt đầu/kết thúc, lịch tháng, theo dõi thu chi và ngân sách từng ngày.',
     tags: ['Công việc', 'Lịch', 'Chi tiêu'],
     repo: 'planwise',
     isNew: true,
