@@ -120,9 +120,13 @@
     @keyframes hue { to { --a: 360deg; } }
     .core-ring a { display: block; width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--bg); background: var(--avatar) center / cover, var(--bg2); }
 
+    /* Kéo để xoay quỹ đạo */
+    .scene { cursor: grab; touch-action: pan-y; }
+    .scene.dragging { cursor: grabbing; }
+    .scene.dragging .stage { transition: none; }
     .planet {
       position: absolute; left: 50%; top: 50%; width: 76px; margin: -38px 0 0 -38px;
-      text-decoration: none; text-align: center; will-change: transform, opacity;
+      will-change: transform, opacity; pointer-events: none;
     }
     .planet .pi {
       display: block; width: 76px; height: 76px; border-radius: 22px; overflow: hidden;
@@ -130,11 +134,6 @@
       transition: transform .2s;
     }
     .planet .pi img { width: 100%; height: 100%; display: block; }
-    .planet .pl {
-      display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; white-space: nowrap;
-      padding: 3px 10px; border-radius: 999px; background: rgba(10, 12, 24, .7); border: 1px solid var(--line);
-    }
-    .planet:hover .pi { transform: scale(1.12); }
 
     .scroll-hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); color: var(--muted); font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; }
     .scroll-hint i { width: 22px; height: 34px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .25); position: relative; }
@@ -334,23 +333,66 @@
     /* ---------- Quỹ đạo app quanh avatar ---------- */
     const planetsEl = document.getElementById('planets');
     planetsEl.innerHTML = APPS.map(a => `
-      <a class="planet" href="${esc(a.url)}" style="--glow:${esc(a.color || '#6366f1')}99" aria-label="Mở ${esc(a.name)}">
-        <span class="pi">${iconHTML(a)}</span><span class="pl">${esc(a.name)}</span>
-      </a>`).join('');
+      <div class="planet" style="--glow:${esc(a.color || '#6366f1')}99" aria-hidden="true"><span class="pi">${iconHTML(a)}</span></div>`).join('');
     const planets = [...planetsEl.children];
     const scene = document.getElementById('scene'), stage = document.getElementById('stage');
-    let tiltX = 0, tiltY = 0, targetX = 0, targetY = 0, hoverPause = false;
-    planets.forEach(p => { p.addEventListener('pointerenter', () => hoverPause = true); p.addEventListener('pointerleave', () => hoverPause = false); });
+    let tiltX = 0, tiltY = 0, targetX = 0, targetY = 0;
 
-    let angle = 0, last = performance.now();
+    /* Kéo để xoay: góc con trỏ quanh tâm (tính theo elip quỹ đạo) + quán tính khi thả tay */
+    const BASE = 0.00022;            // tốc độ tự quay (rad/ms)
+    let angle = 0, spin = BASE, last = performance.now(), flat = 0.31;
+    let drag = null;                 // { prev, t, moved }
+    const pointerAngle = e => {
+      const r = scene.getBoundingClientRect();
+      const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+      return { a: Math.atan2(y / flat, x), near: Math.hypot(x, y / flat) < r.width * 0.08 };
+    };
+    scene.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      const p = pointerAngle(e);
+      drag = { prev: p.a, t: performance.now(), moved: 0 };
+      spin = 0;
+      scene.setPointerCapture(e.pointerId);
+      scene.classList.add('dragging');
+    });
+    scene.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const p = pointerAngle(e), now = performance.now();
+      let da = p.a - drag.prev;
+      if (da > Math.PI) da -= 2 * Math.PI;
+      if (da < -Math.PI) da += 2 * Math.PI;
+      drag.prev = p.a;
+      if (p.near) return;            // sát tâm: góc không ổn định, bỏ qua
+      angle += da;
+      drag.moved += Math.abs(da);
+      const dt = Math.max(1, now - drag.t); drag.t = now;
+      spin = spin * 0.6 + (da / dt) * 0.4;   // vận tốc làm mượt để ném
+    });
+    const endDrag = () => {
+      if (!drag) return;
+      scene.classList.remove('dragging');
+      if (performance.now() - drag.t > 80) spin *= 0.2;  // giữ yên rồi thả: không ném mạnh
+      drag.wasDrag = drag.moved > 0.08;
+      setTimeout(() => { drag = null; }, 0);
+    };
+    scene.addEventListener('pointerup', endDrag);
+    scene.addEventListener('pointercancel', endDrag);
+    // vừa kéo xong thì không mở link avatar
+    scene.addEventListener('click', e => { if (drag?.wasDrag) { e.preventDefault(); e.stopPropagation(); } }, true);
+
     function orbit(now) {
       const dt = Math.min(50, now - last); last = now;
-      if (!hoverPause && !reduce) angle += dt * 0.00022;
+      if (!drag && !reduce) {
+        // quán tính giảm dần về tốc độ tự quay, giữ chiều quay người dùng vừa ném
+        const dir = Math.sign(spin) || 1;
+        spin += (dir * BASE - spin) * 0.025;
+        angle += spin * dt;
+      }
       tiltX += (targetX - tiltX) * 0.06; tiltY += (targetY - tiltY) * 0.06;
       if (!finePointer && !reduce) { tiltX = Math.sin(now / 3000) * 6; tiltY = Math.cos(now / 4000) * 8; }
       stage.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
       const R = scene.clientWidth * 0.43;
-      const flat = 0.31 + tiltX * 0.012; // độ dẹt của quỹ đạo theo góc nghiêng
+      flat = 0.31 + tiltX * 0.012; // độ dẹt của quỹ đạo theo góc nghiêng
       planets.forEach((p, i) => {
         const a = angle + (i / planets.length) * Math.PI * 2;
         const depth = Math.sin(a); // -1 phía sau, 1 phía trước
