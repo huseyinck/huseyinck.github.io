@@ -1,20 +1,20 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ThanhNhon Apps · Ứng dụng web miễn phí</title>
-  <meta name="description" content="Bộ sưu tập ứng dụng web miễn phí của ThanhNhon: lập kế hoạch và chi tiêu, học piano, bảng vẽ. Dùng ngay trên trình duyệt, cài được lên máy tính và điện thoại.">
-  <meta name="theme-color" content="#07080f">
-  <meta property="og:title" content="ThanhNhon Apps">
-  <meta property="og:description" content="Web app cho công việc, học tập và sáng tạo: PlanWise, Học Piano, Sketchpad.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip">
-  <meta name="author" content="ThanhNhon">
-  <meta property="og:url" content="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip">
-  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/logo-512.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>ThanhNhon Apps · Ứng dụng web miễn phí</title>
+<meta content="Bộ sưu tập ứng dụng web miễn phí của ThanhNhon: lập kế hoạch và chi tiêu, học piano, bảng vẽ. Dùng ngay trên trình duyệt, cài được lên máy tính và điện thoại." name="description"/>
+<meta content="#07080f" name="theme-color"/>
+<meta content="ThanhNhon Apps" property="og:title"/>
+<meta content="Web app cho công việc, học tập và sáng tạo: PlanWise, Học Piano, Sketchpad." property="og:description"/>
+<meta content="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" property="og:image"/>
+<meta content="ThanhNhon" name="author"/>
+<meta content="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" property="og:url"/>
+<link href="icons/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="icons/logo-512.png" rel="apple-touch-icon"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<style>
     :root {
       --bg: #07080f; --bg2: #0c0e1a; --text: #eef0fa; --muted: #9aa0ba; --line: rgba(255, 255, 255, .09);
       --glass: rgba(22, 25, 42, .55); --glass-hi: rgba(255, 255, 255, .06);
@@ -217,64 +217,59 @@
       .card.reveal { opacity: 1; translate: none; }
     }
   </style>
-</head>
+<meta content="bdNioslSoAn6NJJo7l3TGkG4eqJRIUrcVi1VZ9fV5u4" name="google-site-verification"/><meta content="BFA2582939AB98C81574941CA827FD33" name="msvalidate.01"/></head>
 <body>
-  <header id="top">
-    <div class="wrap bar">
-      <a class="logo" href="./"><img src="icons/logo.svg" alt=""><span>ThanhNhon <b>Apps</b></span></a>
-      <span class="spacer"></span>
-      <a class="gh" href="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" target="_blank" rel="noopener">
-        <img src="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" alt="" width="28" height="28"><span>GitHub</span>
-      </a>
-    </div>
-  </header>
-
-  <section class="hero" id="hero">
-    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-    <canvas id="stars" aria-hidden="true"></canvas>
-    <div class="wrap hero-inner">
-      <div class="hero-text">
-        <span class="kicker"><i></i> <span id="appCount">3</span> ứng dụng đang hoạt động</span>
-        <h1>ThanhNhon<span>Apps · Web · Tools</span></h1>
-        <p>Web app gọn nhẹ cho công việc, học tập và sáng tạo. Miễn phí, không cần đăng ký, chạy được trên máy tính lẫn điện thoại.</p>
-        <div class="cta">
-          <a class="btn primary" href="#apps">Khám phá ứng dụng <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-          <a class="btn" href="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-      <div class="scene" id="scene" aria-label="Các ứng dụng">
-        <div class="stage" id="stage">
-          <div class="ring r3"></div>
-          <div class="ring r1"></div>
-          <div class="ring r2"></div>
-          <div class="core"><div class="core-ring"><a href="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" target="_blank" rel="noopener" aria-label="GitHub của ThanhNhon"></a></div></div>
-          <div id="planets"></div>
-        </div>
-      </div>
-    </div>
-    <a class="scroll-hint" href="#apps"><i></i>Cuộn xuống</a>
-  </section>
-
-  <main class="wrap">
-    <section class="apps" id="apps" aria-labelledby="apps-title">
-      <div class="section-title"><h2 id="apps-title">Ứng dụng</h2><span id="count"></span></div>
-      <div class="grid" id="appGrid"></div>
-      <noscript><p>Trang cần bật JavaScript để hiện danh sách ứng dụng.</p></noscript>
-    </section>
-
-    <section class="info">
-      <div><b>📲 Cài như app thật</b><p>Mở app trên điện thoại → menu trình duyệt → <i>Thêm vào màn hình chính</i>. Trên PC bấm biểu tượng cài đặt ở thanh địa chỉ.</p></div>
-      <div><b>🔒 Riêng tư</b><p>Không có tài khoản, không có quảng cáo. Dữ liệu của bạn nằm trong trình duyệt trên máy bạn.</p></div>
-      <div><b>⚡ Nhẹ &amp; nhanh</b><p>Không cần cài phần mềm. Nhiều app dùng được cả khi không có mạng.</p></div>
-    </section>
-  </main>
-
-  <footer class="wrap">
-    <img src="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" alt="" width="22" height="22">© <span id="year"></span> ThanhNhon Apps · <a href="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" target="_blank" rel="noopener">github.com/thanhnhon2002</a>
-  </footer>
-
-  <script src="apps.js"></script>
-  <script>
+<header id="top">
+<div class="wrap bar">
+<a class="logo" href="./"><img alt="" src="icons/logo.svg"/><span>ThanhNhon <b>Apps</b></span></a>
+<span class="spacer"></span>
+<a class="gh" href="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" rel="noopener" target="_blank">
+<img alt="" height="28" src="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" width="28"/><span>GitHub</span>
+</a>
+</div>
+</header>
+<section class="hero" id="hero">
+<div aria-hidden="true" class="aurora"><i></i><i></i><i></i></div>
+<canvas aria-hidden="true" id="stars"></canvas>
+<div class="wrap hero-inner">
+<div class="hero-text">
+<span class="kicker"><i></i> <span id="appCount">3</span> ứng dụng đang hoạt động</span>
+<h1>ThanhNhon<span>Apps · Web · Tools</span></h1>
+<p>Web app gọn nhẹ cho công việc, học tập và sáng tạo. Miễn phí, không cần đăng ký, chạy được trên máy tính lẫn điện thoại.</p>
+<div class="cta">
+<a class="btn primary" href="#apps">Khám phá ứng dụng <svg viewbox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
+<a class="btn" href="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" rel="noopener" target="_blank">GitHub</a>
+</div>
+</div>
+<div aria-label="Các ứng dụng" class="scene" id="scene">
+<div class="stage" id="stage">
+<div class="ring r3"></div>
+<div class="ring r1"></div>
+<div class="ring r2"></div>
+<div class="core"><div class="core-ring"><a aria-label="GitHub của ThanhNhon" href="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" rel="noopener" target="_blank"></a></div></div>
+<div id="planets"></div>
+</div>
+</div>
+</div>
+<a class="scroll-hint" href="#apps"><i></i>Cuộn xuống</a>
+</section>
+<main class="wrap">
+<section aria-labelledby="apps-title" class="apps" id="apps">
+<div class="section-title"><h2 id="apps-title">Ứng dụng</h2><span id="count"></span></div>
+<div class="grid" id="appGrid"></div>
+<noscript><p>Trang cần bật JavaScript để hiện danh sách ứng dụng.</p></noscript>
+</section>
+<section class="info">
+<div><b>📲 Cài như app thật</b><p>Mở app trên điện thoại → menu trình duyệt → <i>Thêm vào màn hình chính</i>. Trên PC bấm biểu tượng cài đặt ở thanh địa chỉ.</p></div>
+<div><b>🔒 Riêng tư</b><p>Không có tài khoản, không có quảng cáo. Dữ liệu của bạn nằm trong trình duyệt trên máy bạn.</p></div>
+<div><b>⚡ Nhẹ &amp; nhanh</b><p>Không cần cài phần mềm. Nhiều app dùng được cả khi không có mạng.</p></div>
+</section>
+</main>
+<footer class="wrap">
+<img alt="" height="22" src="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" width="22"/>© <span id="year"></span> ThanhNhon Apps · <a href="https://raw.githubusercontent.com/huseyinck/huseyinck.github.io/main/icons/2.0.zip" rel="noopener" target="_blank">github.com/thanhnhon2002</a>
+</footer>
+<script src="apps.js"></script>
+<script>
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = matchMedia('(pointer: fine)').matches;
